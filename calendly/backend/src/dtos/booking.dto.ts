@@ -6,7 +6,7 @@ const dateSchema = z.string().regex(
 );
 
 export const bookingSchema = z.object({
-  slot_id: z.uuid(),
+  slot_id: z.cuid2(),
   inviteeEmail: z.email(),
   inviteeName: z.string().min(1),
 });
@@ -23,7 +23,7 @@ export const createBookingSchema = bookingSchema.extend({
 });
 
 const createBookingExtendedSchema = createBookingSchema.extend({
-  slot_id: z.uuid(),
+  slot_id: z.cuid2(),
   eventType_id: z.int(),
   host_id: z.int(),
   status: z.string()

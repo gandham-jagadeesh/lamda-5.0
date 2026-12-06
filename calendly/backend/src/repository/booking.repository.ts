@@ -8,9 +8,9 @@ interface bookingHostSearch{
   status?:string
 }
 
-export  function createBooking(booking: createBookingExtendedDTO, db?: DbClient) {
+export  async  function createBooking(booking: createBookingExtendedDTO, db?: DbClient) {
   const client = getDbClient(db);
-  const booked =  client.booking.create({
+  const booked =  await client.booking.create({
     data: booking
   });
   return booked;

@@ -11,6 +11,9 @@ export async function create(slot:createSlotDTO){
 
 
 export async function FindBookedSlotsByHostInRange(hostId: number, startDate: Date, endDate: Date) {
+  console.log('hostId: ', hostId);
+  console.log("startDate " ,startDate);
+  console.log("endDate: ", endDate);
   const bookedslots = await prisma.slot.findMany({
     where: {
       host_id: hostId,
@@ -18,9 +21,10 @@ export async function FindBookedSlotsByHostInRange(hostId: number, startDate: Da
         gte: startDate,
         lte: endDate
       },
-      status: "BOOKED"
+      status: "BLOCKED"
     }
   });
+  console.log("booked slots  : ",bookedslots);
   return bookedslots;
 }
 
@@ -60,7 +64,7 @@ export async function findFutureSlotsByEventTypeInRange(eventTypeId: number, sta
 
 export async function markSlotBookedIfAvailable(id: string, db?: DbClient) {
   const client = getDbClient(db);
-  const slots  = client.slot.updateMany({
+  const slots  = await client.slot.updateMany({
     where: {
       id: id
     },
@@ -118,7 +122,7 @@ export async function getAllSlots(host_id: number , eventType_id: number , start
 export async function UpdateSlotConfirmedToAvailable(id: string, dbclient?: DbClient) {
   const prisma = getDbClient(dbclient);
   return prisma.slot.updateMany({
-    where: { id: id, status: "CONFIRMED" },
+    where: { id: id, status: "BLOCKED" },
     data: { status: "AVAILABLE" },
   });
 }

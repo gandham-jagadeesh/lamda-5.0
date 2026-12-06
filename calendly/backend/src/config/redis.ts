@@ -4,9 +4,8 @@ import { serviceNotAvailable } from "../utils/api-error.js"
 let  redis  = createClient();
 
 redis.on('error', (err) => {
-  console.log('[redis] error');
-  throw serviceNotAvailable(err.message);
   console.warn('[redis] error',err);
+  throw serviceNotAvailable(err.message);
 });
 
 redis.on('reconnecting', () => {

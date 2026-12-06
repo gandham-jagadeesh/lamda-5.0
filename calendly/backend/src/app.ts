@@ -3,8 +3,8 @@ import { Express } from "express";
 import { errorHandler } from "./middlewares/error.handler.js";
 import { noRouteHandler } from "./middlewares/path.handler.js";
 import { userRouter } from "./routers/user.router.js";
-import { eventTypeRouter } from "./routers/eventType.router.js"
-import { availabilityRouter, exceptionRouter} from "../src/routers/availbility.router.js"
+import { eventTypeRouter } from "./routers/eventType.router.js";
+import { availabilityRouter, exceptionRouter } from "../src/routers/availbility.router.js";
 import { slotRouter } from "./routers/slot.router.js";
 import { bookingRouter } from "./routers/booking.router.js";
 import { googleRouter } from "./routers/google-auth.router.js"

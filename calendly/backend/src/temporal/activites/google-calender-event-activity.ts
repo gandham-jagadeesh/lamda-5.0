@@ -1,8 +1,8 @@
 import { googleCalenderEvent } from "../../services/googleCalender.service.js";
 
 interface calenderEventInput{
-  bookingId: number,
   userId: number
+  bookingId: number,
 }
 
 export async function googleCalenderEventCreationActivity(input:calenderEventInput) {

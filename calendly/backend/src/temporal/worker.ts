@@ -2,10 +2,13 @@ import { NativeConnection , Worker } from "@temporalio/worker"
 import { TEMPORAL_ADDRESS , TEMPORAL_NAMESPACE , TEMPORAL_TASK_QUEUE} from "../config/env.js"
 import * as activites from "./activites/index.js";
 import { fileURLToPath } from "node:url";
+import { connectRedis } from "../config/redis.js";
+
 import { extname } from "path";
 
 const workflowsExtension = extname(fileURLToPath(import.meta.url));
 async function run() {
+  await connectRedis();
   const connection = await NativeConnection.connect({
     address: TEMPORAL_ADDRESS
   });

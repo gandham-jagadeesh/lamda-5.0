@@ -2,8 +2,8 @@ import { proxyActivities } from "@temporalio/workflow";
 import type * as activites from "../activites/index.js";
 
 interface calenderEventInput{
-  bookingId: number,
-  userId: number
+  userId: number,
+  bookingId:number
 }
 
 const { googleCalenderEventCreationActivity   } = proxyActivities<typeof activites>({

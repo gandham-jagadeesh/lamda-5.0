@@ -2,7 +2,7 @@ import app from "./app.js";
 import { PORT } from "./config/env.js";
 import { connectDatabase } from "./config/database.js";
 import { getTemporalClient, temporalHealthCheck } from "./config/temporal.js";
-import { connectRedis } from "./config/redis.js"; 
+import { connectRedis } from "./config/redis.js";
 async function startServer() {
   await connectDatabase();
   await getTemporalClient();
