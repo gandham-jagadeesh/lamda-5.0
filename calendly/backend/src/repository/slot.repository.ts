@@ -21,7 +21,8 @@ export async function FindBookedSlotsByHostInRange(hostId: number, startDate: Da
         gte: startDate,
         lte: endDate
       },
-      status: "BLOCKED"
+      status: "BLOCKED",
+      booking: { some: { status: "CONFIRMED" } },
     }
   });
   console.log("booked slots  : ",bookedslots);

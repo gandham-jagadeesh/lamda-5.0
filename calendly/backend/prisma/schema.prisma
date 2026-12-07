@@ -81,7 +81,7 @@ model availabilityException {
 }
 
 model slot {
-  id           String   @id @default(cuid()) // why we used cuid : reason
+  id           String   @id @default(cuid()) // why we used cuid : reason : primary increment will reach its limit
   host_id      Int
   eventType_id Int
   startAt      DateTime

@@ -89,7 +89,8 @@ export async function regenerateHostSlots(slotInfo: regenerateHostSlotsInput) {
     for (let fs of futureSlots) {
       const key = `${event.id}|${fs.startAt.toISOString()}|${fs.endAt.toISOString()}`;
       if (!generatedValidSlotKeys.has(key)) {
-        await blockSlot(fs.id);
+        const result = await blockSlot(fs.id);
+        console.log('blocked slot : ', result);
       }
     }
   }
